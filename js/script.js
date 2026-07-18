@@ -6,7 +6,7 @@ const hero = document.getElementById("hero");
 
 const playerAudio = document.getElementById("playerAudio");
 
-const cover = document.getElementById("cover");
+const cover = document.getElementById("cover")
 const langIt = document.getElementById("lang-it");
 
 const varazzeBtn = document.getElementById("varazzeBtn");
@@ -28,21 +28,27 @@ const step3 = document.getElementById("step3");
 const step4 = document.getElementById("step4");
 const step5 = document.getElementById("step5");
 const step6 = document.getElementById("step6");
+const tornaHeroBtn = document.getElementById("tornaHeroBtn");
+const stazione = document.getElementById("stazione");
+const stazione2 = document.getElementById("stazione2");
+const continuaStazione = document.getElementById("continuaStazione");
+const continuaStazione2 = document.getElementById("continuaStazione2");
+const stazione3 = document.getElementById("stazione3");
+const continuaStazione3 = document.getElementById("continuaStazione3");
 
-const cambiaPercorsoBtn = document.getElementById("cambiaPercorsoBtn");
 
-const topbar = document.querySelector(".topbar");
-
-topbar.style.display = "none";
 
 step1.classList.add("hidden");
-step2.classList.add("hidden");
-celle1.classList.add("hidden");
-celle2.classList.add("hidden");
-step3.classList.add("hidden");
 step4.classList.add("hidden");
 step5.classList.add("hidden");
 step6.classList.add("hidden");
+stazione.classList.add("hidden");
+stazione2.classList.add("hidden");
+stazione3.classList.add("hidden");
+
+
+
+
 
 /* ==========================================
    SCELTA DELLA LINGUA
@@ -51,8 +57,6 @@ step6.classList.add("hidden");
 langIt.addEventListener("click", () => {
 
     cover.style.display = "none";
-
-    topbar.style.display = "flex";
 
     hero.scrollIntoView({
 
@@ -74,7 +78,7 @@ varazzeBtn.addEventListener("click", () => {
     // Evidenzia il pulsante selezionato
     varazzeBtn.classList.add("selected");
 
-    cambiaPercorsoBtn.classList.remove("hidden");
+    // cambiaPercorsoBtn.classList.remove("hidden");
 
     celleBtn.classList.remove("selected");
     stazioneBtn.classList.remove("selected");
@@ -93,20 +97,18 @@ varazzeBtn.addEventListener("click", () => {
     });
 
     // Riproduci l'audio del primo step
+  setTimeout(() => {
     riproduciAudio("step1.mp3");
+}, 300);
 
 });
 
-  celleBtn.addEventListener("click", () => {
+
+ celleBtn.addEventListener("click", () => {
 
     celleBtn.classList.add("selected");
-
-    cambiaPercorsoBtn.classList.remove("hidden");
-
     varazzeBtn.classList.remove("selected");
     stazioneBtn.classList.remove("selected");
-
-    speechSynthesis.cancel();
 
     playerAudio.pause();
     playerAudio.currentTime = 0;
@@ -118,100 +120,93 @@ varazzeBtn.addEventListener("click", () => {
         block: "start"
     });
 
-
-    // Ferma eventuali riproduzioni
-    speechSynthesis.cancel();
-
-    
-// Ferma l'audio corrente
-playerAudio.pause();
-playerAudio.currentTime = 0;
-
-// Mostra il percorso Celle
-celle1.classList.remove("hidden");
-
-// Vai a Celle1
-celle1.scrollIntoView({
-    behavior: "smooth",
-    block: "start"
-});
-
-riproduciAudio("celle1.mp3");
-   
+    riproduciAudio("celle1.mp3");
 
 });
 
-/* ==========================================
-   VOCE DI BENVENUTO
-========================================== */
+stazioneBtn.addEventListener("click", () => {
 
-function benvenuto() {
+    // Evidenzia il pulsante selezionato
+    stazioneBtn.classList.add("selected");
 
-  const voce = new SpeechSynthesisUtterance(
-    "Benvenuto a Casa Fannì. Scegli da dove stai arrivando e ti accompagnerò fino al tuo parcheggio riservato."
-);
+    varazzeBtn.classList.remove("selected");
+    celleBtn.classList.remove("selected");
 
+    // Ferma eventuale audio precedente
+    playerAudio.pause();
+    playerAudio.currentTime = 0;
 
-    voce.lang = "it-IT";
-    voce.rate = 0.95;
-    voce.pitch = 1.1;
+    // Mostra la sezione Stazione
+    stazione.classList.remove("hidden");
 
-  if (vocePreferita) {
+    // Vai alla sezione
+    stazione.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
 
-    voce.voice = vocePreferita;
+});
 
-}
+continuaStazione.addEventListener("click", () => {
 
-    speechSynthesis.speak(voce);
+    // Nasconde la prima schermata
+    stazione.classList.add("hidden");
 
-}
+    // Mostra la seconda
+    stazione2.classList.remove("hidden");
 
-function parla(testo) {
+    // Scorre alla seconda schermata
+    stazione2.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
 
-    speechSynthesis.cancel();
-
-    const voce = new SpeechSynthesisUtterance(testo);
-
-    voce.lang = "it-IT";
-    voce.rate = 0.95;
-    voce.pitch = 1.1;
-
-  if (vocePreferita) {
-
-    voce.voice = vocePreferita;
-
-}
+});
 
 
-    speechSynthesis.speak(voce);
+continuaStazione2.addEventListener("click", () => {
 
-}
+    // Nasconde Stazione 2
+    stazione2.classList.add("hidden");
 
-/* ==========================================
-   VOCE FEMMINILE
-========================================== */
+    // Mostra Stazione 3
+    stazione3.classList.remove("hidden");
 
-let vocePreferita = null;
+    // Vai alla schermata successiva
+    stazione3.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
 
-function impostaVoce() {
+});
 
-    const voci = speechSynthesis.getVoices();
+continuaStazione3.addEventListener("click", () => {
 
-    vocePreferita = voci.find(v =>
-        v.lang.startsWith("it") &&
-        (
-            v.name.toLowerCase().includes("female") ||
-            v.name.toLowerCase().includes("elsa") ||
-            v.name.toLowerCase().includes("alice")
-        )
-    );
+    // Nasconde Stazione 3
+    stazione3.classList.add("hidden");
 
-}
+    // Mostra Step 6
+    step6.classList.remove("hidden");
+
+    // Vai allo Step 6
+    step6.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
+
+     setTimeout(() => {
+        riproduciAudio("step6.mp3");
+    }, 300); 
+
+});
+
 
 /* ==========================================
    LETTORE AUDIO
 ========================================== */
 function riproduciAudio(fileAudio) {
+
+       console.count("RIPRODUCI AUDIO");
 
     playerAudio.pause();
 
@@ -219,7 +214,7 @@ function riproduciAudio(fileAudio) {
 
     playerAudio.src = "audio/" + fileAudio;
 
-    playerAudio.load();
+   // playerAudio.load();
 
     playerAudio.play().catch(err => {
 
@@ -229,101 +224,18 @@ function riproduciAudio(fileAudio) {
 
 }
 
-/* ==========================================
-   TESTI DELLA GUIDA
-========================================== */
-
-const testiStep = {
-
-    step1: "Sei all'uscita del casello di Varazze. Esci dal casello e raggiungi la rotatoria.",
-
-    step2: "Prendi la seconda uscita seguendo le indicazioni per Savona e Celle Ligure. Dopo circa trecento metri svolta a destra in Piazza Ventiquattro Maggio.",
-
-    step3: "Allo stop gira a sinistra e prosegui sempre diritto. Supererai l'Hotel Il Coccodrillo. La strada inizierà a salire.",
-
-    step4: "Prosegui in salita per circa duecento metri. Alla curva principale svolta a destra in Via Mario Delforno Garea.",
-
-    step5: "Benvenuto in Via Mario Delforno Garea. Prosegui con tranquillità fino al numero ventidue.",
-
-    step6: "Complimenti. Sei arrivato a Casa Fannì. Ti auguro un piacevole soggiorno."
-
-};
-
-window.onload = () => {
-
-    // Inizializzazione della pagina
-
-};
-
-/* ==========================================
-   STEP GIÀ LETTI
-========================================== */
-
-const stepLetti = new Set();
-
-/* ==========================================
-   VOCE AUTOMATICA DEGLI STEP
-========================================== */
-
-const observerVoce = new IntersectionObserver((entries) => {
-
-    entries.forEach(entry => {
-
-        if (!entry.isIntersecting) return;
-
-        const id = entry.target.id;
-
-        if (stepLetti.has(id)) return;
-
-        stepLetti.add(id);
-
-      riproduciAudio(id + ".mp3");
-
-    });
-
-}, {
-
-    threshold: 0.25
-
-});
-
-observerVoce.observe(step1);
-observerVoce.observe(step2);
-observerVoce.observe(step3);
-observerVoce.observe(step4);
-observerVoce.observe(step5);
-observerVoce.observe(step6);
 
 /* ==========================================
    CAMBIA PERCORSO
 ========================================== */
 
-cambiaPercorsoBtn.addEventListener("click", () => {
 
-    playerAudio.pause();
-    playerAudio.currentTime = 0;
-
-    // Nasconde tutti gli step
-step1.classList.add("hidden");
-step2.classList.add("hidden");
-celle1.classList.add("hidden");
-celle2.classList.add("hidden");
-step3.classList.add("hidden");
-step4.classList.add("hidden");
-step5.classList.add("hidden");
-step6.classList.add("hidden");
-
-    hero.scrollIntoView({
-        behavior: "smooth",
-        block: "start"
-    });
-
-    cambiaPercorsoBtn.classList.add("hidden");
+    // cambiaPercorsoBtn.classList.add("hidden");
 
     varazzeBtn.classList.remove("selected");
     celleBtn.classList.remove("selected");
 
-});
+
 
 continuaCelle1.addEventListener("click", () => {
 
@@ -360,7 +272,9 @@ continuaStep1.addEventListener("click", () => {
         block: "start"
     });
 
+    setTimeout(() => {
     riproduciAudio("step2.mp3");
+}, 300);
 
 });
 
@@ -373,7 +287,9 @@ continuaStep2.addEventListener("click", () => {
         block: "start"
     });
 
+   setTimeout(() => {
     riproduciAudio("step3.mp3");
+}, 300);
 
 });
 
@@ -386,7 +302,9 @@ continuaStep3.addEventListener("click", () => {
         block: "start"
     });
 
+   setTimeout(() => {
     riproduciAudio("step4.mp3");
+}, 300);
 
 });
 
@@ -399,7 +317,10 @@ continuaStep4.addEventListener("click", () => {
         block: "start"
     });
 
+    setTimeout(() => {
     riproduciAudio("step5.mp3");
+}, 300);
+
 
 });
 
@@ -412,10 +333,52 @@ continuaStep5.addEventListener("click", () => {
         block: "start"
     });
 
+    setTimeout(() => {
     riproduciAudio("step6.mp3");
+}, 300);
+
 
 });
 
+/* ==========================================
+   RESET GUIDA
+========================================== */
+
+function resetGuida() {
+
+    // Ferma l'audio
+    playerAudio.pause();
+    playerAudio.currentTime = 0;
+
+    // Deseleziona i pulsanti
+    varazzeBtn.classList.remove("selected");
+    celleBtn.classList.remove("selected");
+    stazioneBtn.classList.remove("selected");
+
+    // Nasconde tutti gli step
+    step1.classList.add("hidden");
+    step2.classList.add("hidden");
+    step3.classList.add("hidden");
+    step4.classList.add("hidden");
+    step5.classList.add("hidden");
+    step6.classList.add("hidden");
+
+    celle1.classList.add("hidden");
+    celle2.classList.add("hidden");
+
+    stazione.classList.add("hidden");
+    stazione2.classList.add("hidden");
+    stazione3.classList.add("hidden");
+
+    // Torna alla Hero
+    hero.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
+
+}
+
+tornaHeroBtn.addEventListener("click", resetGuida);
 
 /* ==========================================
    NAVBAR
@@ -434,5 +397,3 @@ window.addEventListener("scroll", () => {
     }
 
 });
-
-

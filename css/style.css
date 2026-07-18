@@ -56,7 +56,12 @@ body{
 
     overflow:hidden;
 
-    background:url("../images/hero.jpg") center center/cover no-repeat;
+    background: linear-gradient(
+    180deg,
+    #dcecf0 0%,
+    #c9dde2 45%,
+    #b7d2d8 100%
+);
 
 }
 
@@ -66,13 +71,9 @@ body{
 
     inset:0;
 
-   background:linear-gradient(
+    background:transparent;
 
-    rgba(5,16,28,.65),
-
-    rgba(5,16,28,.82)
-
-);
+}
 
 }
 
@@ -82,31 +83,60 @@ body{
 
     z-index:2;
 
-    width:min(92%,500px);
+    width:min(92%,700px);
+
+    margin:0 auto;
 
     text-align:center;
 
-    color:white;
+    color:#163b52;
 
     padding:20px;
 
 }
 
+.hero-logo{
+
+    text-align:center;
+
+    margin-bottom:20px;
+
+}
+
+.hero-logo img{
+
+     width:120px;
+
+    height:auto;
+
+    display:block;
+
+    margin:0 auto;
+
+    filter:drop-shadow(0 8px 18px rgba(0,0,0,.20));
+
+}
 
 
 .hero h1{
 
-font-size:clamp(2rem,6vw,3.2rem);
+    font-family:"Cormorant Garamond", serif;
 
-    font-weight:700;
+    font-style:italic;
 
-    letter-spacing:4px;
+    font-weight:600;
 
-    text-transform:uppercase;
+    font-size:clamp(2.8rem,5vw,4rem);
 
-    text-shadow:0 8px 25px rgba(0,0,0,.35);
+    letter-spacing:1px;
 
-    margin-bottom:12px;
+    color:#163b52;
+
+    text-transform:none;
+
+    text-shadow:none;
+
+    margin-bottom:0;
 
 }
 
@@ -615,7 +645,11 @@ color:white;
 
     display:flex;
 
+    justify-content:center;
+
     align-items:center;
+
+    width:100%;
 
 }
 
@@ -708,6 +742,107 @@ color:white;
         font-size:.80rem;
 
     }
+
+    /* HERO MOBILE */
+
+    .hero{
+
+    padding-top:70px;
+
+    height:auto;
+
+    min-height:100vh;
+
+}
+
+.logo{
+
+    width:100%;
+
+    justify-content:center;
+
+}
+
+
+.hero-content{
+
+    width:92%;
+
+    padding:10px 0 40px;
+
+}
+
+
+
+.hero h1{
+
+    font-size:2.4rem;
+
+    line-height:1.15;
+
+    letter-spacing:0;
+
+    margin-bottom:12px;
+
+}
+
+.hero h1{
+
+    text-align:center;
+
+}
+
+.hero h1 span{
+
+    display:block;
+
+    text-align:center;
+
+}
+
+.hero h1 span{
+
+    display:block;
+
+    text-align:center;
+
+}
+
+.hero p{
+
+    font-size:1rem;
+
+}
+
+.hero-choice{
+
+    font-size:1.2rem;
+
+    margin:18px 0 22px;
+
+}
+
+.hero-buttons{
+
+    gap:12px;
+
+}
+
+.hero-btn{
+
+    font-size:1rem;
+
+    padding:14px 18px;
+
+}
+
+.maps-intro{
+
+    margin-top:22px;
+
+    padding:20px;
+
+}
 
 }
 
@@ -1195,3 +1330,192 @@ color:white;
     }
 
 }
+
+.maps-btn{
+
+    display:inline-block;
+
+    margin-top:20px;
+
+    padding:14px 28px;
+
+    background:#1d6fa5;
+
+    color:#fff;
+
+    text-decoration:none;
+
+    font-weight:600;
+
+    font-size:1rem;
+
+    border-radius:40px;
+
+    box-shadow:0 8px 20px rgba(29,111,165,.25);
+
+    transition:.3s;
+
+}
+
+.maps-btn:hover{
+
+    background:#15557f;
+
+    transform:translateY(-2px);
+
+    box-shadow:0 12px 25px rgba(29,111,165,.35);
+
+}
+
+.maps-intro{
+
+    position:relative;
+
+    z-index:10;
+
+    max-width:700px;
+
+    margin:30px auto;
+
+    padding:28px;
+
+    background:#ffffff;
+
+    border-radius:20px;
+
+    box-shadow:0 12px 35px rgba(0,0,0,.10);
+
+    text-align: center;
+
+    .maps-intro p,
+
+.maps-intro h3{
+    
+    text-align:left;
+}
+
+
+}
+
+.maps-btn{
+
+    display:inline-block;
+
+    margin-top:20px;
+
+    padding:14px 28px;
+
+    background:#1d6fa5;
+
+    color:#fff;
+
+    text-decoration:none;
+
+    font-weight:600;
+
+    font-size:1rem;
+
+    border-radius:40px;
+
+    box-shadow:0 8px 20px rgba(29,111,165,.25);
+
+    transition:.3s;
+
+}
+
+.maps-btn:hover{
+
+    background:#15557f;
+
+    transform:translateY(-2px);
+
+    box-shadow:0 12px 25px rgba(29,111,165,.35);
+
+}
+
+.hero-choice{
+
+    margin:25px 0 30px;
+
+    text-align:center;
+
+    font-size:1.35rem;
+
+    font-weight:700;
+
+    color:#163b52;
+
+    letter-spacing:.5px;
+
+}
+
+@media (min-width: 992px) {
+
+    .hero h1 {
+        display: inline-block;
+        text-align: center;
+        margin: 0 auto 20px;
+    }
+
+}
+
+.hero-choice{
+
+    margin-top: 15px;
+    margin-bottom: 35px;
+
+    font-size: 1.8rem;
+    font-weight: 700;
+
+    color: #163b52;
+
+}
+
+
+/* ==========================================
+   PULSANTE TORNA ALLA HERO
+========================================== */
+
+.btn-home{
+
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+
+    margin-top:30px;
+    padding:16px 34px;
+
+    background:linear-gradient(135deg,#0077b6,#00a8e8);
+    color:#fff;
+
+    border:none;
+    border-radius:40px;
+
+    font-size:1.05rem;
+    font-weight:600;
+
+    cursor:pointer;
+
+    box-shadow:0 8px 22px rgba(0,119,182,.25);
+
+    transition:all .30s ease;
+
+}
+
+.btn-home:hover{
+
+    transform:translateY(-3px);
+
+    box-shadow:0 14px 30px rgba(0,119,182,.35);
+
+    background:linear-gradient(135deg,#0096c7,#48cae4);
+
+}
+
+.btn-home:active{
+
+    transform:scale(.98);
+
+}
+
+

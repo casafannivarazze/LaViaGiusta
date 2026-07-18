@@ -1,8 +1,0 @@
-Progetto: LaStradaGiusta
-
-Voce ufficiale: BEATRICE AI AGENT
-Velocità: 1.06
-
-Stabilità : 67%
-
-Somiglianza : 60%

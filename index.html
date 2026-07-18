@@ -28,7 +28,7 @@
 
     <body>
 
-        <section id="cover" class="cover">
+        <section id="cover" class="cover"n>
 
     <div class="cover-content">
 
@@ -105,12 +105,6 @@
             🏠 Cambia percorso
         </button>
 
-        <a href="https://maps.app.goo.gl/YVnzULJ3VCULAaUu5"
-           target="_blank"
-           rel="noopener noreferrer"
-           class="maps-nav">
-
-            🧭 Apri Maps
 
         </a>
 
@@ -124,19 +118,17 @@
 
     <div class="hero-content">
 
-        <h1>La guida verso Casa Fannì</h1>
+       <h1>
+    Benvenuto in
+    <span>Casa Fannì</span>
+</h1>
+        
 
-        <p>
 
-            Ti accompagnerò fino al tuo parcheggio riservato
+           
+        <p class="hero-choice">
 
-            <br><br>
-
-            Ti consiglio di consultare questa guida prima della partenza.
-
-            <br><br>
-
-           </Strong> 👇 Scegli da dove arrivi per iniziare.
+    👇 Scegli da dove arrivi
 
         </p>
 
@@ -151,20 +143,43 @@
     🚗 Casello di Celle Ligure
 </button>
 
-    <button id="stazioneBtn" class="hero-btn hero-btn-disabled">
-        🚆 Stazione ferroviaria
-        <span>Percorso in preparazione</span>
-    </button>
+<button id="stazioneBtn" class="hero-btn">
+    🚆 Stazione ferroviaria
+</button>
 
 </div>
 
+ <div class="maps-intro">
+
+                
+    <h3>📍 Per raggiungere <strong>VARAZZE</strong></h3>
+
+    <p>
+        avvia il navigatore con
+        <strong>Google Maps</strong>.
+    </p>
+
+    <p>
+        Quando sarai arrivato all'uscita del casello di
+        <strong>Varazze</strong> o di
+        <strong>Celle Ligure</strong>,
+        torna su questa pagina e scegli il percorso corrispondente.
+    </p>
+
+  <a href="https://www.google.com/maps/search/?api=1&query=Via+Mario+Delforno+Garea+22,+17019+Varazze"
+   target="_blank"
+   rel="noopener"
+   class="maps-btn">
+    🗺️ Apri Google Maps
+</a>
+</div>
     </div>
 
 </section>
 
 </section>
 
-<section id="step1" class="step">
+<section id="step1" class="step hidden">
 
     <div class="step-content">
 
@@ -233,7 +248,7 @@
 
 </section>
 
-  <section id="step2" class="step">
+  <section id="step2" class="step hidden">
 
     <div class="step-content">
 
@@ -386,7 +401,7 @@
 
 </section>
 
-<section id="step3" class="step">
+<section id="step3" class="step hidden">
 
     <div class="step-content">
 
@@ -438,7 +453,7 @@
 
 </section>
 
-<section id="step4" class="step">
+<section id="step4" class="step hidden">
 
     <div class="step-content">
 
@@ -509,7 +524,7 @@
 
 </section>
 
-<section id="step5" class="step">
+<section id="step5" class="step hidden">
 
     <div class="step-content">
 
@@ -579,7 +594,7 @@
 
 </section>
 
-<section id="step6" class="step">
+<section id="step6" class="step hidden">
 
     <div class="step-content">
 
@@ -621,14 +636,156 @@
 
         </div>
 
+        <p>Ti auguriamo un piacevole soggiorno.</p>
+
+<button id="tornaHeroBtn" class="btn-home">
+    🧭 Scegli un altro percorso
+</button>
+
+    </div>
+
+    
+
+</section>
+
+</section>
+
+<!-- ==========================
+     STAZIONE FERROVIARIA
+========================== -->
+
+<section id="stazione" class="step hidden">
+
+    <div class="step-card">
+
+        <h2>🚆 Stazione ferroviaria di Varazze</h2>
+
+        <img src="images/stazione/uscita_stazione.jpg"
+             alt="Uscita della stazione di Varazze"
+             class="step-photo">
+
+        <p>
+
+            Dopo essere sceso dal treno, imbocca il sottopassaggio sulla sinistra.
+
+            <br><br>
+
+            Raggiungi <strong>Via Bagnasco</strong> utilizzando l'ascensore oppure le scale.
+
+            <br><br>
+
+            Una volta uscito, gira a destra e prosegui per circa <strong>50 metri</strong>, fino al palazzo rosa.
+
+        </p>
+
+        <button id="continuaStazione" class="continue-btn">
+            Continua →
+        </button>
+
     </div>
 
 </section>
+
+<section id="stazione2" class="step hidden">
+
+    <div class="step-card">
+
+        <h2>🚶 Le scalette di Via Bagnasco</h2>
+
+        <img src="images/stazione/scalette.jpg"
+             alt="Scalette di Via Bagnasco"
+             class="step-photo">
+
+       <p>
+    Attraversa la strada e sali la prima rampa di scalette.
+</p>
+
+<p>
+    Arrivato in cima ti troverai in <strong>Via Bagnasco</strong>.
+</p>
+
+<p>
+    Gira a sinistra e premi <strong>Continua</strong> per vedere il tratto successivo.
+</p>
+
+        <button id="continuaStazione2" class="continue-btn">
+            Continua →
+        </button>
+
+    </div>
+
+</section>
+<!-- ==========================
+     STAZIONE - STEP 3
+========================== -->
+
+<section id="stazione3" class="step hidden">
+
+    <div class="step-card">
+
+        <h2>🏡 Ultimo tratto per Casa Fannì</h2>
+
+        <img
+            src="images/stazione/via_bagnasco.jpg"
+            class="step-photo"
+            alt="Via Bagnasco">
+
+        <p class="step-note">
+            📍 Dove sei
+        </p>
+
+        <p>
+            Ti trovi in <strong>Via Bagnasco</strong>.
+        </p>
+
+        <p class="step-note">
+            👉 Cosa devi fare
+        </p>
+
+        <p>
+            Prosegui a sinistra lungo <strong>Via Bagnasco (strada senza uscita)</strong> per circa <strong>50 metri</strong>.
+        </p>
+
+        <p>
+            troverai una seconda rampa di scalette.
+        </p>
+
+        <p>
+            Sali la seconda rampa di scalette, arrivanto in cima,  e ti troverai al n 22 il portone di Casa Fannì.
+        </p>
+
+       
+        <img
+            src="images/stazione/via_bagnasco_due.jpg"
+            class="step-photo"
+            alt="Seconda rampa di scalette">
+
+       
+        </button>
+
+         <p class="step-note">
+
+            📸  in fondo alla stradina trovi le scalette da prendere per arrivare a Casa Fannì
+        </p>
+
+ <button id="continuaStazione3" class="continue-btn">
+            Continua →
+
+    </div>
+
+</section>
+
+
+
 
 <audio id="playerAudio" preload="auto"></audio>
 
   
 <script src="js/script.js"></script>
+
+
+
+
 
 </body>
 
