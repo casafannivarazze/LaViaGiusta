@@ -36,6 +36,8 @@ const continuaStazione2 = document.getElementById("continuaStazione2");
 const stazione3 = document.getElementById("stazione3");
 const continuaStazione3 = document.getElementById("continuaStazione3");
 
+let lingua = "it";
+
 
 
 step1.classList.add("hidden");
@@ -56,6 +58,8 @@ stazione3.classList.add("hidden");
 
 langIt.addEventListener("click", () => {
 
+    lingua = "it";
+
     cover.style.display = "none";
 
     hero.scrollIntoView({
@@ -67,7 +71,6 @@ langIt.addEventListener("click", () => {
     riproduciAudio("hero.mp3");
 
 });
-
 
 /* ==========================================
    SCELTA DEL PERCORSO
@@ -212,7 +215,7 @@ function riproduciAudio(fileAudio) {
 
     playerAudio.currentTime = 0;
 
-    playerAudio.src = "audio/" + fileAudio;
+    playerAudio.src = "audio/" + lingua + "/" + fileAudio;
 
    // playerAudio.load();
 
